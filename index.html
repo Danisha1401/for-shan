@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A letter for Shan ♥</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Courier+Prime&family=Mrs+Saint+Delafield&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#b3202a;
+    --red-soft:#d4545b;
+    --pink:#f3d3cf;
+    --cream:#f5efe8;
+    --page:#e2d8cd;
+    --ink:#3b2a28;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{min-height:100%}
+  body{
+    background-color:var(--page);
+    background-image:
+      radial-gradient(ellipse at 20% 10%, rgba(255,255,255,.45), transparent 55%),
+      radial-gradient(ellipse at 85% 90%, rgba(120,90,70,.12), transparent 60%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.4 0 0 0 0 0.3 0 0 0 0 0.25 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    font-family:'Courier Prime', 'Courier New', monospace;
+    color:var(--ink);
+    display:flex;justify-content:center;align-items:center;min-height:100vh;min-height:100svh;
+    padding:40px 14px 60px;
+    overflow-x:hidden;
+  }
+  .mono{font-family:'Courier Prime','Courier New',monospace;letter-spacing:.12em;text-transform:uppercase;font-size:12px}
+  .script{font-family:'Mrs Saint Delafield', 'Brush Script MT', cursive}
+  .pen{font-family:'Caveat','Segoe Print','Bradley Hand',cursive;color:var(--red)}
+
+  /* ---------- Perforated stamps ---------- */
+  .stamp{
+    width:90px;height:110px;padding:7px;flex:none;
+    background:radial-gradient(circle, transparent 3px, #fffaf6 3.5px) -5px -5px / 10px 10px;
+    filter:drop-shadow(0 2px 2px rgba(60,30,20,.18));
+  }
+  .stamp svg{display:block;width:100%;height:100%}
+  .stamp:nth-child(1){transform:rotate(-3deg)}
+  .stamp:nth-child(2){transform:rotate(2deg)}
+  .stamp:nth-child(3){transform:rotate(-1deg)}
+
+  /* ---------- Envelope ---------- */
+  #intro{width:min(620px,100%);display:flex;flex-direction:column;align-items:center;gap:0;margin-top:4vh;transition:opacity .7s ease, transform .8s cubic-bezier(.6,-.2,.4,1)}
+  #intro.away{opacity:0;transform:translateY(-60px) rotate(-4deg) scale(.92)}
+  .envelope{
+    width:100%;aspect-ratio:1.6/1;padding:10px;
+    background:repeating-linear-gradient(135deg,var(--red) 0 16px,var(--cream) 16px 26px,#e9a9a6 26px 42px,var(--cream) 42px 52px);
+    box-shadow:0 18px 40px rgba(70,40,30,.22), 0 2px 6px rgba(70,40,30,.15);
+    border-radius:4px;
+  }
+  .env-inner{position:relative;height:100%;background:var(--cream);border-radius:2px;padding:22px 24px;overflow:hidden}
+  .env-from{line-height:1.7;color:#8a6b66}
+  .airmail{display:inline-block;margin-top:10px;border:1.5px solid var(--red);color:var(--red);padding:4px 10px;font-size:11px}
+  .env-stamps{position:absolute;top:16px;right:18px;display:flex;gap:8px}
+  .env-stamps .stamp{width:80px;height:100px}
+  .postmark{position:absolute;pointer-events:none;opacity:.78}
+  .env-postmark{top:62px;right:118px;width:170px;transform:rotate(-10deg)}
+  .env-to{position:absolute;left:38%;bottom:16%;}
+  .env-to .name{font-size:clamp(54px,11vw,84px);color:var(--red);line-height:.8}
+  .env-to .addr{margin-top:10px;line-height:1.8;color:var(--ink);border-top:1px solid rgba(179,32,42,.4);padding-top:8px;font-size:clamp(10px,2vw,12px)}
+  .seal-wrap{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:-52px;position:relative;z-index:2}
+  .seal{
+    width:104px;height:104px;border:none;background:none;padding:0;cursor:pointer;
+    -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+    transition:transform .3s ease;
+  }
+  .seal-svg{display:block;width:100%;height:100%;overflow:visible;animation:breathe 2.8s ease-in-out infinite;transform-origin:50% 50%}
+  .seal:hover{transform:scale(1.06) rotate(-6deg)}
+  .seal:active{transform:scale(.96)}
+  .seal:focus-visible{outline:2px dashed var(--red);outline-offset:4px;border-radius:50%}
+  @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+  .hint{color:#8a6b66;font-size:11px}
+
+  /* ---------- Letter ---------- */
+  #letter{display:none;width:100%;justify-content:center}
+  #letter.show{display:flex;animation:rise 1s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes rise{from{opacity:0;transform:translateY(70px)}to{opacity:1;transform:none}}
+  .scallop{
+    width:min(760px,100%);padding:18px;display:flex;flex-direction:column;
+    background:radial-gradient(circle, transparent 9px, var(--cream) 9.5px) -14px -14px / 28px 28px;
+    filter:drop-shadow(0 16px 30px rgba(70,40,30,.2));
+  }
+  .card{flex:1;background:var(--cream);padding:clamp(22px,5vw,52px) clamp(18px,5vw,56px) clamp(26px,5vw,48px);position:relative}
+  .top-line{display:flex;justify-content:space-between;color:#8a6b66;font-size:11px}
+  h1{font-family:'Playfair Display',Georgia,serif;font-weight:500;color:var(--red);font-size:clamp(44px,9vw,76px);line-height:1;margin:18px 0 6px;letter-spacing:-.01em}
+  h1 em{font-style:italic}
+  .rule{border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);height:6px;margin:22px 0 0}
+  .head{display:flex;gap:22px;align-items:stretch;border-bottom:1px solid var(--ink)}
+  .fields{flex:1;min-width:0;display:grid;grid-template-columns:1fr 1fr}
+  .field{display:flex;align-items:baseline;gap:12px;padding:14px 12px 10px 0;border-bottom:1px solid rgba(59,42,40,.35)}
+  .field:nth-child(odd){border-right:1px solid rgba(59,42,40,.35)}
+  .field:nth-child(even){padding-left:14px}
+  .field:nth-last-child(-n+2){border-bottom:none}
+  .field .label{font-size:11px;white-space:nowrap}
+  .field .val{font-size:clamp(24px,3.4vw,30px);line-height:1}
+  .letter-stamps{position:relative;display:flex;gap:4px;align-items:center;padding:10px 0}
+  .letter-stamps .stamp{width:70px;height:90px;padding:6px}
+  .letter-postmark{bottom:-52px;right:-30px;width:140px;transform:rotate(8deg)}
+  .body{
+    margin-top:24px;border:1px solid rgba(59,42,40,.55);
+    padding:clamp(22px,4.5vw,46px) clamp(18px,4.5vw,46px);
+  }
+  .dear{font-family:'Mrs Saint Delafield',cursive;color:var(--red);font-size:clamp(42px,6vw,56px);line-height:1;margin-bottom:12px}
+  .body p{font-size:clamp(21px,2.7vw,25px);line-height:1.45;margin-bottom:.9em}
+  .heart{color:var(--red);font-family:Georgia,serif;font-size:.85em}
+  .signoff{margin-top:1.4em;text-align:right}
+  .signoff .love{font-size:clamp(22px,2.8vw,26px)}
+  .signoff .sig{font-family:'Mrs Saint Delafield',cursive;color:var(--red);font-size:clamp(54px,8vw,72px);line-height:.9}
+  .signoff .xx{font-size:22px;margin-right:6px}
+  .foot{display:grid;grid-template-columns:1fr 1fr;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);margin-top:26px;position:relative}
+  .foot .field{border-bottom:none}
+  .foot-rule{border-bottom:1.5px solid var(--ink);height:6px}
+  .volume{display:flex;align-items:center;gap:12px;margin-top:22px;color:#8a6b66;font-size:11px}
+  .volume span.line{flex:0 0 110px;border-top:1px solid #8a6b66}
+  .volume em{font-family:'Playfair Display',serif;font-style:italic;text-transform:none;letter-spacing:0;font-size:15px;color:var(--red)}
+  .again{display:block;margin:26px auto 0;background:none;border:none;color:#8a6b66;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+
+  @media (max-width:640px){
+    .head{flex-direction:column-reverse;gap:0}
+    .letter-stamps{justify-content:center}
+    .letter-postmark{left:auto;right:-14px;bottom:-30px;width:120px}
+    .fields{grid-template-columns:1fr}
+    .field:nth-child(odd){border-right:none}
+    .field:nth-child(even){padding-left:0}
+    .field:nth-last-child(2){border-bottom:1px solid rgba(59,42,40,.35)}
+    .foot{grid-template-columns:1fr}
+    .foot .field:first-child{border-right:none;border-bottom:1px solid rgba(59,42,40,.35)}
+    .foot .field:nth-child(2){padding-left:0}
+    .env-stamps .stamp{width:60px;height:80px;padding:6px}
+    .env-stamps .stamp:nth-child(2){display:none}
+    .env-postmark{top:128px;right:4px;width:118px}
+    .envelope{aspect-ratio:1.15/1}
+    .seal{width:92px;height:92px}
+    .seal-wrap{margin-top:-46px}
+    body{padding:24px 10px 40px}
+    #intro{margin-top:2vh}
+    .scallop{padding:14px}
+    .env-inner{padding:16px}
+    .airmail{font-size:9px;padding:3px 7px}
+    .card{padding:22px 14px 26px}
+    .body{padding:20px 14px}
+    .env-to{left:12%;bottom:12%}
+    .env-from{font-size:10px}
+  }
+  @media (orientation:landscape) and (max-height:560px){
+    #intro{width:min(620px,100%);margin-top:0}
+    .envelope{aspect-ratio:auto;height:calc(100svh - 110px);min-height:230px}
+    body{padding:12px 10px 20px}
+    .env-inner{padding:14px 18px}
+    .env-stamps .stamp{width:64px;height:84px;padding:6px}
+    .env-postmark{top:44px;right:92px;width:130px}
+    .env-to{bottom:14%;left:40%}
+    .env-to .name{font-size:48px}
+    .env-to .addr{margin-top:6px;padding-top:6px;line-height:1.6}
+    .seal{width:80px;height:80px}
+    .seal-wrap{margin-top:-40px;gap:8px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+<!-- Reusable stamp & postmark artwork -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Elizabeth Tower -->
+    <symbol id="st-tower" viewBox="0 0 80 100">
+      <rect width="80" height="100" fill="#f3d3cf"/>
+      <rect x="3.5" y="3.5" width="73" height="93" fill="none" stroke="#b3202a" stroke-width="1"/>
+      <circle cx="40" cy="46" r="27" fill="#fbeeea"/>
+      <polygon points="40,10 35.5,24 44.5,24" fill="#b3202a"/>
+      <rect x="34" y="24" width="12" height="5" fill="#b3202a"/>
+      <polygon points="31,34 34,29 46,29 49,34" fill="#b3202a"/>
+      <rect x="31" y="34" width="18" height="17" fill="#b3202a"/>
+      <circle cx="40" cy="42.5" r="6.2" fill="#fbeeea"/>
+      <circle cx="40" cy="42.5" r="6.2" fill="none" stroke="#b3202a" stroke-width=".6" stroke-dasharray="1 2.2"/>
+      <path d="M40 42.5 V38.5 M40 42.5 L43 44" stroke="#b3202a" stroke-width="1" stroke-linecap="round"/>
+      <rect x="32.5" y="51" width="15" height="28" fill="#b3202a"/>
+      <g stroke="#f3d3cf" stroke-width=".8"><path d="M36 55v20M40 55v20M44 55v20"/></g>
+      <rect x="12" y="79" width="56" height="1.4" fill="#b3202a"/>
+      <text x="9" y="15" font-family="Playfair Display,Georgia,serif" font-size="10" font-weight="600" fill="#b3202a">1st</text>
+      <text x="40" y="91" text-anchor="middle" font-family="Courier Prime,monospace" font-size="6.6" letter-spacing="1.4" fill="#b3202a">ELIZABETH TOWER</text>
+    </symbol>
+    <!-- Red phone box -->
+    <symbol id="st-phone" viewBox="0 0 80 100">
+      <rect width="80" height="100" fill="#b3202a"/>
+      <rect x="3.5" y="3.5" width="73" height="93" fill="none" stroke="#f3d3cf" stroke-width="1"/>
+      <path d="M25 30 Q40 15 55 30 V80 H25Z" fill="#fbeeea"/>
+      <rect x="28" y="31" width="24" height="5" fill="#b3202a"/>
+      <g fill="#b3202a">
+        <rect x="29" y="40" width="6" height="5"/><rect x="37" y="40" width="6" height="5"/><rect x="45" y="40" width="6" height="5"/>
+        <rect x="29" y="47" width="6" height="5"/><rect x="37" y="47" width="6" height="5"/><rect x="45" y="47" width="6" height="5"/>
+        <rect x="29" y="54" width="6" height="5"/><rect x="37" y="54" width="6" height="5"/><rect x="45" y="54" width="6" height="5"/>
+        <rect x="29" y="63" width="22" height="13" rx="1"/>
+      </g>
+      <rect x="21" y="80" width="38" height="3" fill="#fbeeea"/>
+      <text x="9" y="15" font-family="Playfair Display,Georgia,serif" font-size="10" font-weight="600" fill="#fbeeea">1st</text>
+      <text x="40" y="92" text-anchor="middle" font-family="Courier Prime,monospace" font-size="7" letter-spacing="2" fill="#fbeeea">LONDON</text>
+    </symbol>
+    <!-- Double-decker bus -->
+    <symbol id="st-bus" viewBox="0 0 80 100">
+      <rect width="80" height="100" fill="#fbeeea"/>
+      <rect x="3.5" y="3.5" width="73" height="93" fill="none" stroke="#b3202a" stroke-width="1"/>
+      <rect x="10" y="33" width="60" height="40" rx="6" fill="#b3202a"/>
+      <g fill="#fbeeea">
+        <rect x="14" y="38" width="10" height="9" rx="1.5"/><rect x="26" y="38" width="10" height="9" rx="1.5"/><rect x="38" y="38" width="10" height="9" rx="1.5"/><rect x="50" y="38" width="15" height="9" rx="1.5"/>
+        <rect x="14" y="54" width="10" height="9" rx="1.5"/><rect x="26" y="54" width="10" height="9" rx="1.5"/><rect x="38" y="54" width="10" height="9" rx="1.5"/>
+      </g>
+      <rect x="51" y="53" width="8" height="18" fill="#7c0f18"/>
+      <rect x="10" y="50" width="60" height="1.6" fill="#fbeeea"/>
+      <circle cx="22" cy="74" r="5.5" fill="#3b2a28"/><circle cx="22" cy="74" r="2" fill="#fbeeea"/>
+      <circle cx="58" cy="74" r="5.5" fill="#3b2a28"/><circle cx="58" cy="74" r="2" fill="#fbeeea"/>
+      <rect x="6" y="79.5" width="68" height="1.2" fill="#b3202a"/>
+      <text x="9" y="15" font-family="Playfair Display,Georgia,serif" font-size="10" font-weight="600" fill="#b3202a">1st</text>
+      <text x="40" y="92" text-anchor="middle" font-family="Courier Prime,monospace" font-size="6.6" letter-spacing="1.2" fill="#b3202a">4,200 MILES</text>
+    </symbol>
+    <!-- London postmark -->
+    <symbol id="pm-london" viewBox="0 0 200 110">
+      <path id="pmArcL" d="M20 55 a40 40 0 0 1 80 0" fill="none"/>
+      <path id="pmArcL2" d="M24 55 a36 36 0 0 0 72 0" fill="none"/>
+      <circle cx="60" cy="55" r="46" fill="none" stroke="#b3202a" stroke-width="2"/>
+      <circle cx="60" cy="55" r="30" fill="none" stroke="#b3202a" stroke-width="1.2"/>
+      <text font-family="Courier Prime,monospace" font-size="10" letter-spacing="2.5" fill="#b3202a"><textPath href="#pmArcL" startOffset="50%" text-anchor="middle">LONDON · UK</textPath></text>
+      <text font-family="Courier Prime,monospace" font-size="8" letter-spacing="2" fill="#b3202a" dy="7"><textPath href="#pmArcL2" startOffset="50%" text-anchor="middle">PAR AVION</textPath></text>
+      <text x="60" y="53" text-anchor="middle" font-family="Courier Prime,monospace" font-size="10" fill="#b3202a">NOV</text>
+      <text x="60" y="65" text-anchor="middle" font-family="Courier Prime,monospace" font-size="10" fill="#b3202a">2026</text>
+      <g fill="none" stroke="#b3202a" stroke-width="1.8">
+        <path d="M108 36 q11 -6 22 0 t22 0 t22 0 t22 0"/>
+        <path d="M110 49 q11 -6 22 0 t22 0 t22 0 t22 0"/>
+        <path d="M110 62 q11 -6 22 0 t22 0 t22 0 t22 0"/>
+        <path d="M108 75 q11 -6 22 0 t22 0 t22 0 t22 0"/>
+      </g>
+    </symbol>
+    <!-- Atlanta received mark -->
+    <symbol id="pm-atl" viewBox="0 0 110 110">
+      <path id="pmArcA" d="M15 55 a40 40 0 0 1 80 0" fill="none"/>
+      <path id="pmArcA2" d="M19 55 a36 36 0 0 0 72 0" fill="none"/>
+      <circle cx="55" cy="55" r="46" fill="none" stroke="#b3202a" stroke-width="2" stroke-dasharray="3 1.5"/>
+      <circle cx="55" cy="55" r="30" fill="none" stroke="#b3202a" stroke-width="1.2"/>
+      <text font-family="Courier Prime,monospace" font-size="10" letter-spacing="2.5" fill="#b3202a"><textPath href="#pmArcA" startOffset="50%" text-anchor="middle">ATLANTA · GA</textPath></text>
+      <text font-family="Courier Prime,monospace" font-size="8" letter-spacing="2" fill="#b3202a" dy="7"><textPath href="#pmArcA2" startOffset="50%" text-anchor="middle">RECEIVED</textPath></text>
+      <text x="55" y="60" text-anchor="middle" font-family="Georgia,serif" font-size="16" fill="#b3202a">♥</text>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ============ ENVELOPE ============ -->
+<section id="intro">
+  <div class="envelope">
+    <div class="env-inner">
+      <div class="env-from mono">From: Danisha<br>London, United Kingdom</div>
+      <div class="airmail mono">Par Avion · By Air Mail</div>
+
+      <div class="env-stamps">
+        <div class="stamp"><svg><use href="#st-tower"/></svg></div>
+        <div class="stamp"><svg><use href="#st-bus"/></svg></div>
+      </div>
+      <svg class="postmark env-postmark" viewBox="0 0 200 110"><use href="#pm-london"/></svg>
+
+      <div class="env-to">
+        <div class="name script">Shan</div>
+        <div class="addr mono">Atlanta, Georgia<br>United States of America</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="seal-wrap">
+    <button class="seal" id="openBtn" aria-label="Open your letter">
+      <svg class="seal-svg" viewBox="-6 -6 112 112" aria-hidden="true">
+        <defs>
+          <filter id="wax" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+            <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .33 .33 .34 0 0" result="h0"/>
+            <feGaussianBlur in="h0" stdDeviation="1.3" result="h"/>
+            <feDiffuseLighting in="h" surfaceScale="7" diffuseConstant="1.15" lighting-color="#fff" result="diff"><feDistantLight azimuth="225" elevation="52"/></feDiffuseLighting>
+            <feSpecularLighting in="h" surfaceScale="7" specularConstant="1.1" specularExponent="28" lighting-color="#ffd9d6" result="spec"><feDistantLight azimuth="225" elevation="38"/></feSpecularLighting>
+            <feFlood flood-color="#a81a24" result="col"/>
+            <feComposite in="col" in2="diff" operator="arithmetic" k1="1.15" k2="0" k3="0" k4="0" result="lit"/>
+            <feComposite in="spec" in2="SourceAlpha" operator="in" result="specIn"/>
+            <feComposite in="lit" in2="specIn" operator="arithmetic" k1="0" k2="1" k3=".55" k4="0" result="wax"/>
+            <feComposite in="wax" in2="SourceAlpha" operator="in"/>
+          </filter>
+          <filter id="waxShadow" x="-20%" y="-20%" width="140%" height="150%">
+            <feGaussianBlur in="SourceAlpha" stdDeviation="2.2"/><feOffset dy="2.6" result="b"/>
+            <feFlood flood-color="#4a1012" flood-opacity=".3"/><feComposite in2="b" operator="in"/>
+          </filter>
+        </defs>
+        <path d="M97.00 50.00 L97.05 51.85 L96.74 53.68 L96.02 55.45 L94.96 57.12 L93.62 58.68 L92.13 60.12 L90.61 61.45 L89.18 62.73 L87.91 63.98 L86.83 65.25 L85.94 66.57 L85.20 67.94 L84.56 69.35 L83.95 70.81 L83.36 72.29 L82.75 73.79 L82.14 75.33 L81.54 76.94 L80.97 78.63 L80.44 80.44 L79.91 82.36 L79.35 84.36 L78.69 86.39 L77.87 88.36 L76.84 90.16 L75.55 91.70 L74.02 92.90 L72.28 93.72 L70.37 94.18 L68.37 94.34 L66.34 94.29 L64.34 94.12 L62.39 93.94 L60.51 93.79 L58.69 93.71 L56.92 93.67 L55.16 93.63 L53.43 93.55 L51.70 93.37 L50.00 93.09 L48.32 92.70 L46.67 92.26 L45.05 91.82 L43.44 91.44 L41.81 91.15 L40.17 90.96 L38.48 90.84 L36.77 90.73 L35.04 90.55 L33.34 90.21 L31.71 89.68 L30.17 88.93 L28.73 87.98 L27.40 86.88 L26.13 85.73 L24.87 84.59 L23.58 83.51 L22.20 82.54 L20.73 81.67 L19.17 80.83 L17.56 79.99 L15.97 79.06 L14.48 78.00 L13.15 76.77 L12.02 75.37 L11.11 73.83 L10.38 72.19 L9.80 70.48 L9.31 68.76 L8.87 67.04 L8.45 65.33 L8.08 63.62 L7.77 61.91 L7.57 60.19 L7.52 58.45 L7.65 56.71 L7.93 54.98 L8.30 53.28 L8.69 51.62 L9.00 50.00 L9.12 48.39 L9.01 46.77 L8.63 45.10 L8.04 43.35 L7.31 41.51 L6.56 39.57 L5.92 37.57 L5.49 35.54 L5.34 33.53 L5.53 31.58 L6.02 29.73 L6.79 27.98 L7.78 26.35 L8.92 24.83 L10.19 23.40 L11.55 22.07 L13.03 20.85 L14.62 19.79 L16.35 18.90 L18.21 18.21 L20.17 17.74 L22.20 17.45 L24.21 17.29 L26.15 17.17 L27.95 16.99 L29.57 16.67 L31.02 16.12 L32.32 15.31 L33.52 14.26 L34.69 13.04 L35.88 11.73 L37.14 10.43 L38.51 9.24 L39.97 8.22 L41.53 7.40 L43.15 6.75 L44.82 6.24 L46.52 5.82 L48.25 5.44 L50.00 5.09 L51.78 4.77 L53.58 4.53 L55.39 4.43 L57.20 4.52 L58.98 4.84 L60.71 5.39 L62.37 6.15 L63.96 7.04 L65.50 7.98 L67.02 8.91 L68.55 9.76 L70.12 10.52 L71.73 11.20 L73.38 11.85 L75.02 12.56 L76.60 13.39 L78.06 14.41 L79.36 15.63 L80.46 17.04 L81.39 18.61 L82.18 20.25 L82.89 21.91 L83.59 23.52 L84.35 25.05 L85.19 26.48 L86.14 27.85 L87.16 29.19 L88.21 30.53 L89.22 31.92 L90.17 33.36 L91.01 34.87 L91.77 36.43 L92.46 38.02 L93.14 39.64 L93.83 41.28 L94.56 42.94 L95.32 44.64 L96.03 46.38 L96.62 48.17Z" fill="#000" filter="url(#waxShadow)"/>
+        <g filter="url(#wax)">
+          <path d="M97.00 50.00 L97.05 51.85 L96.74 53.68 L96.02 55.45 L94.96 57.12 L93.62 58.68 L92.13 60.12 L90.61 61.45 L89.18 62.73 L87.91 63.98 L86.83 65.25 L85.94 66.57 L85.20 67.94 L84.56 69.35 L83.95 70.81 L83.36 72.29 L82.75 73.79 L82.14 75.33 L81.54 76.94 L80.97 78.63 L80.44 80.44 L79.91 82.36 L79.35 84.36 L78.69 86.39 L77.87 88.36 L76.84 90.16 L75.55 91.70 L74.02 92.90 L72.28 93.72 L70.37 94.18 L68.37 94.34 L66.34 94.29 L64.34 94.12 L62.39 93.94 L60.51 93.79 L58.69 93.71 L56.92 93.67 L55.16 93.63 L53.43 93.55 L51.70 93.37 L50.00 93.09 L48.32 92.70 L46.67 92.26 L45.05 91.82 L43.44 91.44 L41.81 91.15 L40.17 90.96 L38.48 90.84 L36.77 90.73 L35.04 90.55 L33.34 90.21 L31.71 89.68 L30.17 88.93 L28.73 87.98 L27.40 86.88 L26.13 85.73 L24.87 84.59 L23.58 83.51 L22.20 82.54 L20.73 81.67 L19.17 80.83 L17.56 79.99 L15.97 79.06 L14.48 78.00 L13.15 76.77 L12.02 75.37 L11.11 73.83 L10.38 72.19 L9.80 70.48 L9.31 68.76 L8.87 67.04 L8.45 65.33 L8.08 63.62 L7.77 61.91 L7.57 60.19 L7.52 58.45 L7.65 56.71 L7.93 54.98 L8.30 53.28 L8.69 51.62 L9.00 50.00 L9.12 48.39 L9.01 46.77 L8.63 45.10 L8.04 43.35 L7.31 41.51 L6.56 39.57 L5.92 37.57 L5.49 35.54 L5.34 33.53 L5.53 31.58 L6.02 29.73 L6.79 27.98 L7.78 26.35 L8.92 24.83 L10.19 23.40 L11.55 22.07 L13.03 20.85 L14.62 19.79 L16.35 18.90 L18.21 18.21 L20.17 17.74 L22.20 17.45 L24.21 17.29 L26.15 17.17 L27.95 16.99 L29.57 16.67 L31.02 16.12 L32.32 15.31 L33.52 14.26 L34.69 13.04 L35.88 11.73 L37.14 10.43 L38.51 9.24 L39.97 8.22 L41.53 7.40 L43.15 6.75 L44.82 6.24 L46.52 5.82 L48.25 5.44 L50.00 5.09 L51.78 4.77 L53.58 4.53 L55.39 4.43 L57.20 4.52 L58.98 4.84 L60.71 5.39 L62.37 6.15 L63.96 7.04 L65.50 7.98 L67.02 8.91 L68.55 9.76 L70.12 10.52 L71.73 11.20 L73.38 11.85 L75.02 12.56 L76.60 13.39 L78.06 14.41 L79.36 15.63 L80.46 17.04 L81.39 18.61 L82.18 20.25 L82.89 21.91 L83.59 23.52 L84.35 25.05 L85.19 26.48 L86.14 27.85 L87.16 29.19 L88.21 30.53 L89.22 31.92 L90.17 33.36 L91.01 34.87 L91.77 36.43 L92.46 38.02 L93.14 39.64 L93.83 41.28 L94.56 42.94 L95.32 44.64 L96.03 46.38 L96.62 48.17Z" fill="#7a7a7a"/>
+          <circle cx="24.8" cy="78.4" r="3.3" fill="#8a8a8a"/><circle cx="85.5" cy="63.5" r="3.6" fill="#8a8a8a"/><circle cx="12.0" cy="48.3" r="4.6" fill="#8a8a8a"/><circle cx="87.0" cy="58.9" r="5.4" fill="#8a8a8a"/><circle cx="15.3" cy="65.4" r="4.4" fill="#8a8a8a"/><circle cx="84.4" cy="66.1" r="4.0" fill="#8a8a8a"/><circle cx="82.0" cy="70.5" r="5.4" fill="#8a8a8a"/><circle cx="16.2" cy="67.4" r="3.1" fill="#8a8a8a"/><circle cx="67.6" cy="16.3" r="5.1" fill="#8a8a8a"/>
+          <circle cx="50" cy="50" r="33.5" fill="none" stroke="#b4b4b4" stroke-width="7"/>
+          <circle cx="50" cy="50" r="29.5" fill="#4a4a4a"/>
+          <g fill="none" stroke="#9a9a9a" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M50 66 C41 58.5 32.5 51.5 32.5 43.5 C32.5 37.5 37 33.5 42 33.5 C46 33.5 49 36.3 50 39.3 C51 36.3 54 33.5 58 33.5 C63 33.5 67.5 37.5 67.5 43.5 C67.5 51.5 59 58.5 50 66Z"/>
+            <path d="M50 66 C41 58.5 32.5 51.5 32.5 43.5 C32.5 37.5 37 33.5 42 33.5 C46 33.5 49 36.3 50 39.3 C51 36.3 54 33.5 58 33.5 C63 33.5 67.5 37.5 67.5 43.5 C67.5 51.5 59 58.5 50 66Z" transform="translate(51 50.5) rotate(-5) scale(.9) translate(-50 -50)"/>
+            <path d="M50 66 C41 58.5 32.5 51.5 32.5 43.5 C32.5 37.5 37 33.5 42 33.5 C46 33.5 49 36.3 50 39.3 C51 36.3 54 33.5 58 33.5 C63 33.5 67.5 37.5 67.5 43.5 C67.5 51.5 59 58.5 50 66Z" transform="translate(49.3 51) rotate(4) scale(.96,.93) translate(-50 -50)"/>
+          </g>
+        </g>
+      </svg>
+    </button>
+    <div class="hint mono">Tap the seal to open</div>
+  </div>
+</section>
+
+<!-- ============ LETTER ============ -->
+<section id="letter" aria-live="polite">
+  <div class="scallop" id="scallop">
+    <article class="card">
+      <div class="top-line mono"><span>London → Atlanta</span><span>4,200 miles</span></div>
+      <h1>Happy <em>Birthday.</em></h1>
+
+      <div class="rule"></div>
+      <div class="head">
+        <div class="fields">
+          <div class="field"><span class="label mono">To:</span><span class="val pen">Shan</span></div>
+          <div class="field"><span class="label mono">From:</span><span class="val pen">Danisha</span></div>
+          <div class="field"><span class="label mono">Posted in:</span><span class="val pen">London</span></div>
+          <div class="field"><span class="label mono">Arriving in:</span><span class="val pen">Atlanta</span></div>
+        </div>
+        <div class="letter-stamps">
+          <div class="stamp"><svg><use href="#st-tower"/></svg></div>
+          <div class="stamp"><svg><use href="#st-phone"/></svg></div>
+          <svg class="postmark letter-postmark" viewBox="0 0 200 110"><use href="#pm-london"/></svg>
+        </div>
+      </div>
+
+      <div class="body pen">
+        <div class="dear">Dear Shan,</div>
+
+        <p>Hello from 4,200 miles away. I know it’s weird and old school to write letters nowadays, however I also know that you’re a sucker for old school romance and here’s my best attempt to show you that with my TikTok brain playing tricks while I write this letter.</p>
+
+        <p>I wanna start by saying a very happy birthday baby <span class="heart">♥</span>. May all your dreams and wishes come true this year and a year from now, we get a chance to sit together and think back on this year that just passed by which was full of excitement, dreams coming true, achieving success and happiness.</p>
+
+        <p>I’ve said multiple times that I genuinely believe that everything that has happened, happens for a reason but I wanna add one more thing today; after everything that’s happened between us and how we have met/not met till now, destiny is something I’ve started to believe in, holding onto patience and the karmic activity that I might have done something good to have met you is surely from a good deed that I’ve had in my pocket.</p>
+
+        <p>I wouldn’t say this is as romantic as your parents writing letters to each other but I’ve tried to write this letter with a red pen so it gives a similar feeling. I hope that you’ve a slight smile while you’re reading this letter and just like you keep saying you love keeping that smile on my face, I wanna try and do the same for you.</p>
+
+        <p>Before I finish this letter, I wanna say how proud I am of everything you’ve achieved so far with your work. And hopefully this will bring in more opportunities.</p>
+
+        <p>I hope you have an amazing day <span class="heart">♥</span></p>
+
+        <div class="signoff">
+          <div class="love">Love,</div>
+          <div class="sig">Danisha</div>
+          <div class="xx">xx</div>
+        </div>
+      </div>
+
+      <div class="foot">
+        <div class="field"><span class="label mono">Date:</span><span class="val pen">November 2026</span></div>
+        <div class="field"><span class="label mono">Valid for:</span><span class="val pen">Every year after this one</span></div>
+        </div>
+      <div class="foot-rule"></div>
+
+      <div class="volume mono">Volume <span class="line"></span> <em>one</em>
+        <svg class="postmark" viewBox="0 0 110 110" style="position:static;margin-left:auto;width:84px;margin-top:-18px;transform:rotate(-14deg)"><use href="#pm-atl"/></svg></div>
+    </article>
+  </div>
+</section>
+
+<script>
+  const intro = document.getElementById('intro');
+  const letter = document.getElementById('letter');
+  const scallop = document.getElementById('scallop');
+  const TILE = 28;
+
+  // Keep the scalloped edge even on every side
+  function fitScallop(){
+    scallop.style.width = '';
+    scallop.style.minHeight = '';
+    const avail = Math.min(760, letter.clientWidth);
+    scallop.style.width = Math.floor(avail / TILE) * TILE + 'px';
+    const h = scallop.offsetHeight;
+    scallop.style.minHeight = Math.ceil(h / TILE) * TILE + 'px';
+  }
+
+  function openLetter(){
+    intro.classList.add('away');
+    setTimeout(() => {
+      intro.style.display = 'none';
+      letter.classList.add('show');
+      window.scrollTo({top:0});
+      fitScallop();
+      if (document.fonts) document.fonts.ready.then(fitScallop);
+    }, 750);
+  }
+  document.getElementById('openBtn').addEventListener('click', openLetter);
+  window.addEventListener('resize', () => { if (letter.classList.contains('show')) fitScallop(); });
+</script>
+</body>
+</html>
